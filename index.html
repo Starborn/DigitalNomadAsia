@@ -20,7 +20,7 @@
       overflow-x: hidden;
     }
 
-    /* Animated Background */
+    /* Background Effects */
     body::before {
       content: "";
       position: fixed;
@@ -50,7 +50,6 @@
       align-items: center;
       text-align: center;
       padding: 40px;
-      position: relative;
     }
 
     .hero {
@@ -98,6 +97,7 @@
       font-size: 2.5rem;
       margin-bottom: 20px;
       color: #00ffaa;
+      text-align: center;
     }
 
     .features {
@@ -132,7 +132,7 @@
       line-height: 1.7;
     }
 
-    /* Contact */
+    /* Contact Form */
     .contact-container {
       max-width: 700px;
       margin: auto;
@@ -143,14 +143,20 @@
       backdrop-filter: blur(12px);
     }
 
+    .contact-container p {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #c7d9d2;
+    }
+
     form {
       display: flex;
       flex-direction: column;
       gap: 20px;
-      margin-top: 25px;
     }
 
-    input, textarea {
+    input,
+    textarea {
       padding: 16px;
       border-radius: 12px;
       border: 1px solid rgba(255,255,255,0.1);
@@ -160,7 +166,8 @@
       outline: none;
     }
 
-    input:focus, textarea:focus {
+    input:focus,
+    textarea:focus {
       border-color: #00ffaa;
       box-shadow: 0 0 10px rgba(0,255,170,0.3);
     }
@@ -211,14 +218,14 @@
   <header>
     <div class="hero">
       <h1>DigitalNomadAsia</h1>
+
       <p>
-        Discover the perfect fusion of technology, freedom, and nature across Asia.
-        Built for remote workers, creators, entrepreneurs, and modern explorers seeking
-        connected lifestyles in beautiful destinations.
+        Explore Asia through a fusion of technology, freedom, sustainability,
+        and nature-driven remote work lifestyles.
       </p>
 
-      <button onclick="document.getElementById('contact').scrollIntoView()">
-        Connect With Us
+      <button onclick="document.getElementById('contact').scrollIntoView();">
+        Contact Us
       </button>
     </div>
   </header>
@@ -229,26 +236,26 @@
     <div class="features">
 
       <div class="card">
-        <h3>🌿 Nature-Driven Living</h3>
+        <h3>🌿 Nature + Freedom</h3>
         <p>
-          Work beside tropical beaches, mountain cafes, jungle retreats,
-          and sustainable eco-hubs across Asia.
+          Live and work from tropical islands, jungle retreats,
+          mountain cafes, and eco-friendly communities across Asia.
         </p>
       </div>
 
       <div class="card">
         <h3>💻 Remote Work Culture</h3>
         <p>
-          Explore coworking spaces, startup ecosystems, fast internet hubs,
-          and thriving digital communities.
+          Discover coworking spaces, startup hubs, reliable internet,
+          and thriving digital nomad ecosystems.
         </p>
       </div>
 
       <div class="card">
         <h3>🚀 Future Lifestyle</h3>
         <p>
-          Combining clean design, AI tools, travel freedom, and mindful living
-          into one modern nomad experience.
+          Combining AI, technology, mindful living, and adventure into
+          a modern lifestyle designed for creators and entrepreneurs.
         </p>
       </div>
 
@@ -256,23 +263,31 @@
   </section>
 
   <section id="contact">
+
     <div class="contact-container">
 
-      <h2 class="section-title">Contact Us</h2>
+      <h2 class="section-title">Get In Touch</h2>
 
       <p>
-        Have a collaboration idea, project, or partnership opportunity?
-        Send us a message.
+        Partnerships, collaborations, media, or community inquiries —
+        send us a message below.
       </p>
 
-      <!-- FormSubmit service -->
-      <form action="https://formsubmit.co/contentwire@gmail.com" method="POST">
+      <!-- CORRECT FORM -->
+      <form method="POST" action="https://formsubmit.co/contentwire@gmail.com">
 
         <!-- Disable Captcha -->
         <input type="hidden" name="_captcha" value="false">
 
-        <!-- Success Page -->
-        <input type="hidden" name="_next" value="thankyou.html">
+        <!-- Email Subject -->
+        <input type="hidden" name="_subject" value="New DigitalNomadAsia Contact">
+
+        <!-- Redirect After Submit -->
+        <input
+          type="hidden"
+          name="_next"
+          value="https://digitalnomadasia.com/thank-you.html"
+        >
 
         <input
           type="text"
@@ -301,10 +316,11 @@
       </form>
 
     </div>
+
   </section>
 
   <footer>
-    © 2026 DigitalNomadAsia — Tech x Nature x Freedom
+    © 2026 DigitalNomadAsia — Tech × Nature × Freedom
   </footer>
 
 </body>
