@@ -2,160 +2,310 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Taiwan Digital Fest 2026</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DigitalNomadAsia</title>
+
   <style>
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
+      scroll-behavior: smooth;
     }
 
     body {
-      font-family: 'Inter', sans-serif;
-      background: linear-gradient(180deg, #07140d 0%, #0d2417 35%, #123323 100%);
-      color: #e8fff1;
+      font-family: Arial, sans-serif;
+      background: #07130f;
+      color: #f2f2f2;
       overflow-x: hidden;
     }
 
-    .background-grid {
+    /* Animated Background */
+    body::before {
+      content: "";
       position: fixed;
       inset: 0;
-      background-image:
-        linear-gradient(rgba(116,255,174,0.06) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(116,255,174,0.06) 1px, transparent 1px);
-      background-size: 40px 40px;
+      background:
+        radial-gradient(circle at top left, rgba(0,255,170,0.15), transparent 30%),
+        radial-gradient(circle at bottom right, rgba(0,180,255,0.12), transparent 35%),
+        linear-gradient(135deg, #07130f 0%, #0c1d18 50%, #081018 100%);
       z-index: -2;
     }
 
-    .glow {
+    body::after {
+      content: "";
       position: fixed;
-      width: 500px;
-      height: 500px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(55,255,152,0.18), transparent 70%);
-      filter: blur(20px);
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,255,170,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,255,170,0.04) 1px, transparent 1px);
+      background-size: 50px 50px;
       z-index: -1;
     }
 
-    .glow.one {
-      top: -120px;
-      left: -100px;
-    }
-
-    .glow.two {
-      bottom: -180px;
-      right: -100px;
-    }
-
     header {
-      padding: 90px 8% 70px;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 40px;
       position: relative;
     }
 
     .hero {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 50px;
-      align-items: center;
+      max-width: 900px;
     }
 
     .hero h1 {
-      font-size: clamp(3rem, 6vw, 5.5rem);
-      line-height: 1;
-      margin-bottom: 24px;
-      letter-spacing: -2px;
-    }
-
-    .gradient-text {
-      background: linear-gradient(90deg, #8dffb9, #5de2ff);
+      font-size: 4rem;
+      background: linear-gradient(90deg, #00ffaa, #00c8ff);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+      margin-bottom: 20px;
+      letter-spacing: 2px;
     }
 
     .hero p {
-      color: #c7ead3;
+      font-size: 1.3rem;
       line-height: 1.8;
-      max-width: 620px;
-      font-size: 1.05rem;
+      color: #c7d9d2;
+      margin-bottom: 35px;
     }
 
-    .hero-card {
-      background: rgba(13, 40, 27, 0.75);
-      border: 1px solid rgba(130,255,191,0.18);
-      border-radius: 28px;
-      padding: 32px;
-      backdrop-filter: blur(16px);
-      box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+    .hero button {
+      padding: 15px 35px;
+      border: none;
+      border-radius: 40px;
+      background: linear-gradient(90deg, #00ffaa, #00c8ff);
+      color: #05120f;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: 0.3s ease;
     }
 
-    .hero-card h3 {
-      margin-bottom: 18px;
-      font-size: 1.4rem;
-    }
-
-    .hero-card ul {
-      list-style: none;
-      display: grid;
-      gap: 12px;
-    }
-
-    .hero-card li {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      color: #d6ffe4;
-    }
-
-    .dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: #72ff9c;
-      box-shadow: 0 0 12px #72ff9c;
+    .hero button:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 0 20px rgba(0,255,170,0.4);
     }
 
     section {
-      padding: 20px 8% 80px;
+      padding: 90px 10%;
     }
 
     .section-title {
-      margin-bottom: 30px;
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      color: #00ffaa;
     }
 
-    .section-title h2 {
-      font-size: 2.4rem;
-      margin-bottom: 10px;
-    }
-
-    .section-title p {
-      color: #b9d8c4;
-      max-width: 700px;
-      line-height: 1.7;
-    }
-
-    .grid {
+    .features {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 24px;
+      gap: 25px;
+      margin-top: 40px;
     }
 
     .card {
-      background: rgba(10, 33, 22, 0.82);
-      border: 1px solid rgba(132,255,189,0.15);
-      border-radius: 24px;
-      padding: 24px;
-      transition: transform 0.3s ease, border 0.3s ease;
-      position: relative;
-      overflow: hidden;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(0,255,170,0.15);
+      border-radius: 20px;
+      padding: 30px;
+      backdrop-filter: blur(10px);
+      transition: 0.3s;
     }
-    .card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(120deg, rgba(93,226,255,0.08), transparent 40%);
-      opacity: 0;
-      transition: opacity 0.3s ease;
+
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: #00ffaa;
+      box-shadow: 0 0 20px rgba(0,255,170,0.2);
+    }
+
+    .card h3 {
+      margin-bottom: 15px;
+      color: #00c8ff;
+    }
+
+    .card p {
+      color: #c5d4ce;
+      line-height: 1.7;
+    }
+
+    /* Contact */
+    .contact-container {
+      max-width: 700px;
+      margin: auto;
+      background: rgba(255,255,255,0.05);
+      padding: 40px;
+      border-radius: 25px;
+      border: 1px solid rgba(0,255,170,0.2);
+      backdrop-filter: blur(12px);
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      margin-top: 25px;
+    }
+
+    input, textarea {
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: rgba(0,0,0,0.25);
+      color: white;
+      font-size: 1rem;
+      outline: none;
+    }
+
+    input:focus, textarea:focus {
+      border-color: #00ffaa;
+      box-shadow: 0 0 10px rgba(0,255,170,0.3);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 140px;
+    }
+
+    .submit-btn {
+      background: linear-gradient(90deg, #00ffaa, #00c8ff);
+      border: none;
+      padding: 15px;
+      border-radius: 12px;
+      font-weight: bold;
+      color: #05120f;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .submit-btn:hover {
+      transform: scale(1.02);
+      box-shadow: 0 0 20px rgba(0,255,170,0.3);
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: #7fa79b;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      margin-top: 40px;
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2.8rem;
+      }
+
+      .hero p {
+        font-size: 1.1rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="hero">
+      <h1>DigitalNomadAsia</h1>
+      <p>
+        Discover the perfect fusion of technology, freedom, and nature across Asia.
+        Built for remote workers, creators, entrepreneurs, and modern explorers seeking
+        connected lifestyles in beautiful destinations.
+      </p>
+
+      <button onclick="document.getElementById('contact').scrollIntoView()">
+        Connect With Us
+      </button>
+    </div>
+  </header>
+
+  <section>
+    <h2 class="section-title">Why DigitalNomadAsia?</h2>
+
+    <div class="features">
+
+      <div class="card">
+        <h3>🌿 Nature-Driven Living</h3>
+        <p>
+          Work beside tropical beaches, mountain cafes, jungle retreats,
+          and sustainable eco-hubs across Asia.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>💻 Remote Work Culture</h3>
+        <p>
+          Explore coworking spaces, startup ecosystems, fast internet hubs,
+          and thriving digital communities.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>🚀 Future Lifestyle</h3>
+        <p>
+          Combining clean design, AI tools, travel freedom, and mindful living
+          into one modern nomad experience.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="contact-container">
+
+      <h2 class="section-title">Contact Us</h2>
+
+      <p>
+        Have a collaboration idea, project, or partnership opportunity?
+        Send us a message.
+      </p>
+
+      <!-- FormSubmit service -->
+      <form action="https://formsubmit.co/contentwire@gmail.com" method="POST">
+
+        <!-- Disable Captcha -->
+        <input type="hidden" name="_captcha" value="false">
+
+        <!-- Success Page -->
+        <input type="hidden" name="_next" value="thankyou.html">
+
+        <input
+          type="text"
+          name="name"
+          placeholder="Your Name"
+          required
+        >
+
+        <input
+          type="email"
+          name="email"
+          placeholder="Your Email"
+          required
+        >
+
+        <textarea
+          name="message"
+          placeholder="Your Message"
+          required
+        ></textarea>
+
+        <button type="submit" class="submit-btn">
+          Send Message
+        </button>
+
+      </form>
+
+    </div>
+  </section>
+
+  <footer>
+    © 2026 DigitalNomadAsia — Tech x Nature x Freedom
+  </footer>
+
+</body>
+</html>
